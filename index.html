@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz HTML e CSS</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #78808a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.quiz-box {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    width: 400px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+h2 {
+    margin-bottom: 15px;
+}
+
+#pergunta {
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+button {
+    display: block;
+    width: 100%;
+    margin: 5px 0;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    background-color: #0d6efd;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #084298;
+}
+
+#resultado {
+    margin-top: 15px;
+    font-weight: bold;
+}
+</style>
+
+</head>
+<body>
+
+<div class="quiz-box">
+    <h2>Quiz HTML e CSS</h2>
+    <p id="pergunta"></p>
+    <div id="respostas"></div>
+    <p id="resultado"></p>
+</div>
+
+<script>
+const quiz = [
+{
+    pergunta: "Qual estilo muda o botão para um tom mais escuro ao passar o mouse?",
+    opcoes: ["color", "hover", "background", "click"],
+    correta: "hover"
+},
+{
+    pergunta: "Qual tag cria um título principal?",
+    opcoes: ["<p>", "<h1>", "<div>", "<span>"],
+    correta: "<h1>"
+},
+{
+    pergunta: "Qual propriedade define a cor de fundo?",
+    opcoes: ["color", "background-color", "font-color", "bg"],
+    correta: "background-color"
+},
+{
+    pergunta: "Qual tag cria um campo de texto?",
+    opcoes: ["<textarea>", "<input>", "<text>", "<campo>"],
+    correta: "<input>"
+},
+{
+    pergunta: "Qual propriedade deixa o texto em negrito?",
+    opcoes: ["font-style", "text-bold", "font-weight", "bold"],
+    correta: "font-weight"
+},
+{
+    pergunta: "Qual propriedade cria espaço interno?",
+    opcoes: ["margin", "padding", "border", "spacing"],
+    correta: "padding"
+},
+{
+    pergunta: "Qual propriedade arredonda bordas?",
+    opcoes: ["border-style", "border-radius", "radius", "round"],
+    correta: "border-radius"
+},
+{
+    pergunta: "Qual propriedade organiza elementos lado a lado?",
+    opcoes: ["display: block", "display: inline", "display: flex", "position"],
+    correta: "display: flex"
+}
+];
+
+let perguntaAtual = 0;
+let pontos = 0;
+
+function carregarPergunta() {
+    const q = quiz[perguntaAtual];
+    document.getElementById("pergunta").innerText = q.pergunta;
+
+    const respostasDiv = document.getElementById("respostas");
+    respostasDiv.innerHTML = "";
+
+    q.opcoes.forEach(opcao => {
+        const btn = document.createElement("button");
+        btn.innerText = opcao;
+        btn.onclick = () => verificarResposta(opcao);
+        respostasDiv.appendChild(btn);
+    });
+}
+
+function verificarResposta(resposta) {
+    if (resposta === quiz[perguntaAtual].correta) {
+        pontos++;
+    }
+
+    perguntaAtual++;
+
+    if (perguntaAtual < quiz.length) {
+        carregarPergunta();
+    } else {
+        document.getElementById("pergunta").innerText = "Fim do Quiz!";
+        document.getElementById("respostas").innerHTML = "";
+        document.getElementById("resultado").innerText =
+            "Você acertou " + pontos + " de " + quiz.length + " perguntas.";
+    }
+}
+
+carregarPergunta();
+</script>
+
+</body>
+</html>
+
